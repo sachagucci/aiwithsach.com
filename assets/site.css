@@ -34,6 +34,15 @@ img { max-width: 100%; display: block; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 16px; }
 @media (min-width: 720px) { .wrap { padding: 0 40px; } }
 
+/* The bar at the very top: the way into the studio. Indigo to magenta only, so the white text stays readable (4.7:1 or better) */
+.banner { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; padding: 11px 16px; background: var(--grad-short);
+  color: #fff; font-size: 15px; line-height: 1.45; text-align: center; text-decoration: none; }
+.banner .go { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; white-space: nowrap; }
+.banner .go > span[aria-hidden] { display: inline-block; transition: transform .2s ease; }
+.banner:hover .go > span[aria-hidden] { transform: translateX(4px); }
+.banner:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+@media (max-width: 600px) { .banner { font-size: 14px; gap: 2px 8px; } .banner .wide { display: none; } }
+
 /* Header */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
 .top .logo img { height: 42px; width: auto; }
