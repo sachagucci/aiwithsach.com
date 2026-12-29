@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Honest Studio: step inside the AI with Sach podcast</title>
+<meta name="description" content="Walk through the 3D studio of the AI with Sach podcast. Every episode is an object in the room. Pick one up, and sit in on a minute of the real conversation.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://aiwithsach.com/studio/">
+<meta property="og:title" content="The Honest Studio: step inside the AI with Sach podcast">
+<meta property="og:description" content="Every episode is an object in the room. Pick one up, and sit in on a minute of the real conversation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aiwithsach.com/studio/">
+<meta property="og:image" content="https://aiwithsach.com/assets/og/studio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="alternate" type="text/markdown" title="Markdown version" href="index.md">
+<link rel="icon" href="img/logo-dark.png">
+<link rel="preload" href="fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="studio.css">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="js/vendor/three.module.min.js"><link rel="modulepreload" href="js/vendor/three.core.min.js">
+</head>
+<body class="intro">
+<canvas id="c" tabindex="-1" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+
+<header id="bar">
+  <a id="mark" href="../" aria-label="AI with Sach, main site"><img src="img/logo-dark.png" alt="" class="d"><img src="img/logo-white.png" alt="" class="w"></a>
+  <nav>
+    <button id="count" aria-label="Conversations heard"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" class="t"/><circle cx="12" cy="12" r="9.5" class="p" pathLength="31" stroke-dasharray="0 31"/></svg><span></span></button>
+    <button id="all">Episodes</button>
+    <button id="dusk" class="ico" aria-pressed="false" aria-label="Evening light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/></svg></button>
+    <button id="snd" class="ico" aria-pressed="false" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.5v-13L7.600 9.500Z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+    <button id="info" class="ico" aria-label="About this studio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 11.200v5M12 7.700v.1"/></svg></button>
+  </nav>
+</header>
+
+<main id="intro">
+  <a href="../" aria-label="AI with Sach, main site"><img src="img/logo-dark.png" alt="AI with Sach" width="171" height="87"></a>
+  <h1>Come in, pull up a <em>chair</em>.</h1>
+  <p>This is the studio of AI with Sach. Every episode is an object in the room. Pick one up, and sit in on a minute of the real conversation.</p>
+  <button id="enter" class="go" disabled><i id="load"></i><span>Opening the studio</span></button>
+  <small>Best with sound. The voices are real, straight from the episodes.</small>
+</main>
+
+<div id="tip" aria-hidden="true"><b></b><span></span></div>
+<div id="hint" role="status"></div>
+
+<aside id="card" aria-live="polite" hidden>
+  <button class="x" id="back" aria-label="Put it back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <div id="cardin"></div>
+</aside>
+
+<section id="talk" hidden aria-label="Conversation">
+  <div id="who"><i></i><b></b><span></span></div>
+  <p id="cap" lang="en"></p>
+  <p id="tr"></p>
+  <div id="ctl">
+    <button id="pp" class="ico" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8.500 6v12M15.500 6v12"/><path class="pl" d="M8 5.500v13l11-6.500Z"/></svg></button>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the recording"><span id="clock">0:00</span>
+    <div id="views" role="group" aria-label="Where you sit"><button data-v="seat" aria-pressed="true">Your seat</button><button data-v="host">Sach’s eyes</button><button data-v="guest">Guest’s eyes</button><button data-v="walk">Walk around</button></div>
+    <button id="leave">Leave</button>
+  </div>
+</section>
+
+<dialog id="list" aria-labelledby="lt"><div class="sheet"><button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <h2 id="lt">Everything in the room</h2><div id="themes" role="group" aria-label="Filter by theme"></div><ol id="eps"></ol></div></dialog>
+
+<dialog id="about" aria-labelledby="at"><div class="sheet about"><button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <img src="img/sacha.jpg" alt="Sacha seated in the studio, black and white photograph" loading="lazy"><div><h2 id="at">AI, <em>honestly</em>.</h2>
+  <p class="why">I wanted to reimagine how you explore the podcast: a space you can walk around in, interactive and fun.</p>
+  <p>So every conversation became an object in this room. Pick up whatever makes you curious, and sit in on about a minute of it.</p>
+  <p>I’m Sacha, the host. My guests are people who build AI, question it, or live with what it does.</p>
+  <p>AI helped build this 3D space. The voices are real, straight from the episodes.</p>
+  <p class="row"><a class="go" href="../">Back to the main site</a><a class="quiet" href="https://www.youtube.com/@AIwithSach">YouTube</a><button class="quiet" id="reset">Turn all the lights off</button></p></div></div></dialog>
+
+<div id="flat" hidden></div>
+<noscript><p style="position:relative;z-index:9;padding:24px">The studio needs JavaScript. <a href="../episodes/">Every episode is also here</a>.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

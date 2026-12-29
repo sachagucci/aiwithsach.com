@@ -11,6 +11,10 @@ Every page has a Markdown version: add index.md to its address.
 - [Verified quotes (JSON)](https://aiwithsach.com/data/quotes.json): speaker, episode, timestamped link
 - [Podcast feed (RSS)](https://anchor.fm/s/f8f8183c/podcast/rss)
 
+## The studio
+
+- [The Honest Studio](https://aiwithsach.com/studio/index.md): a 3D room to walk around in. Every episode is an object, and picking one up plays about a minute of the real conversation
+
 ## Episodes
 
 - [Watching Users So You Don’t Have To: Human Behavior, YC, and AI](https://aiwithsach.com/episodes/32-watching-users-so-you-dont-have-to-human-behavior/index.md): Amogh Chaturvedi. A Stanford dropout in Y Combinator explains how his team built an AI that watches session replays, after two rejected ideas and a hundred customer calls.

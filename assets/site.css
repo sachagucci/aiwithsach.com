@@ -41,7 +41,8 @@ img { max-width: 100%; display: block; }
 .top nav a { font-weight: 600; font-size: 15px; color: var(--ink-2); text-decoration: none; }
 .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
 .top nav a.pill { color: var(--bg); }
-@media (max-width: 600px) { .top nav a:not(.pill):nth-child(2), .top nav a:not(.pill):nth-child(3) { display: none; } .top nav { gap: 14px; } }
+@media (max-width: 600px) { .top nav a:not(.pill):nth-child(3), .top nav a:not(.pill):nth-child(4) { display: none; } .top nav { gap: 13px; } .top nav a { font-size: 14px; } }
+@media (max-width: 374px) { .top nav a:not(.pill):nth-child(5) { display: none; } }
 :focus-visible { outline: 3px solid #4f46e5; outline-offset: 3px; border-radius: 6px; }
 .side a.name { text-decoration: none; display: block; }
 .side a.name:hover { text-decoration: underline; }
@@ -93,7 +94,23 @@ a.tag:hover { color: var(--ink); }
 .portrait .frame { position: relative; width: min(100%, 440px); aspect-ratio: 3 / 4; border-radius: var(--radius); overflow: hidden;
   background: #e9e9e9; box-shadow: var(--shadow-lift); }
 .portrait .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 4%; }
-@media (max-width: 899px) { .portrait { order: -1; } .portrait .frame { width: min(100%, 360px); aspect-ratio: 4 / 5; } }
+@media (max-width: 899px) { .portrait::before { left: 0; right: 0; } .portrait { order: -1; } .portrait .frame { width: min(100%, 360px); aspect-ratio: 4 / 5; } }
+
+/* The studio: a wide picture of the 3D room, daylight turning to evening on hover (like the thumbnails turning to colour) */
+section.studio { margin: 24px 0 72px; }
+.studio a.card { display: block; text-decoration: none; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+.studio a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+.studio .room { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #e9e3dc; }
+.studio .room img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 47% 50%; }
+.studio .evening { opacity: 0; transition: opacity .9s ease; }
+@media (hover: hover) { .studio a.card:hover .evening { opacity: 1; } }
+.studio a.card:focus-visible .evening { opacity: 1; }
+.studio .say { display: grid; grid-template-columns: 1fr; gap: 18px; padding: 28px 24px 30px; }
+.studio .title { display: block; font-family: var(--display); font-size: clamp(40px, 5.4vw, 68px); line-height: 1; letter-spacing: -0.015em; margin-top: 12px; text-wrap: balance; }
+.studio .do { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.studio .do .lead { font-size: 18px; }
+@media (min-width: 720px) { .studio .room { aspect-ratio: 2 / 1; } }
+@media (min-width: 900px) { .studio .say { grid-template-columns: 1.1fr 1fr; gap: 56px; padding: 40px 48px 46px; align-items: end; } }
 
 /* Guest strip: episode thumbnails in black and white, colour on hover, scrolling slowly */
 .strip { overflow: hidden; margin: 0 calc(50% - 50vw); padding: 6px 0 10px; }
